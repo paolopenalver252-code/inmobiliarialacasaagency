@@ -1,0 +1,3 @@
+# Demo privada de Potenaris: no indexar
+User-agent: *
+Disallow: /
