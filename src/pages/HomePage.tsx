@@ -1,10 +1,10 @@
 // Potenaris: HERO-INM-003 (foto a pantalla completa con buscador protagonista) · BUS-INM-003 · TAR-INM-002 (variante feature)
 // SER-INM-002 (bento de servicios con fotografía) · HIP-INM-001/002 · NAV-INM-001 (cabecera transparente sobre el hero)
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Box, Footprints, Landmark, Mail, MapPin, Paintbrush, Phone, Quote } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Box, Footprints, Landmark, Mail, MapPin, Paintbrush, Phone, Quote } from 'lucide-react';
 import { BY_REF, CATALOG_DATE, PROPERTIES, propertyPath } from '../data/catalog';
-import { REVIEWS, REVIEWS_SOURCE, NETWORK, SERVICES, type Service } from '../data/content';
+import { REVIEWS, REVIEWS_RATING, REVIEWS_SOURCE, NETWORK, SERVICES, type Service } from '../data/content';
 import type { Operation, Property } from '../data/types';
 import { SITE, waLink, PHOTO_CREDITS } from '../config/site';
 import { sortProperties } from '../lib/search';
@@ -15,7 +15,7 @@ import { HeroSearch } from '../features/search/HeroSearch';
 import { PropertyCard } from '../components/PropertyCard';
 import { MortgageSimulator } from '../features/mortgage/MortgageSimulator';
 import { MobileContactBar } from '../components/layout';
-import { Img, useDepth } from '../components/ui';
+import { Img, Stars, useDepth } from '../components/ui';
 import { WALK_TOUR_REFS } from '../three/walk/available';
 
 const sale = PROPERTIES.filter((p) => p.operation === 'venta');
@@ -107,7 +107,7 @@ function Latest() {
         title="Disponibles ahora en Valladolid"
         action={
           <div className="flex flex-wrap items-center gap-5">
-            <div role="tablist" aria-label="Operación" className="flex border border-line p-0.5">
+            <div role="tablist" aria-label="Operación" className="rounded-box flex border border-line p-0.5">
               {(['venta', 'alquiler'] as const).map((k) => (
                 <button key={k} role="tab" aria-selected={op === k} onClick={() => setOp(k)} className={`h-9 px-4 text-[0.82rem] font-semibold transition-colors ${op === k ? 'bg-ink text-white' : 'text-muted hover:text-ink'}`}>
                   {k === 'venta' ? 'En venta' : 'En alquiler'}
@@ -139,22 +139,22 @@ function Experiences() {
     { to: '/experiencias#reformas', icon: Paintbrush, title: 'Simulador de reformas', text: 'Cambia suelos, paredes y cocina y compara el antes y el después.' },
   ];
   return (
-    <section className="bg-ink text-white" aria-labelledby="exp-title">
+    <section className="border-t border-line bg-white" aria-labelledby="exp-title">
       <div className="container-x grid gap-12 py-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,2fr)] lg:gap-16 lg:py-24">
         <div className="flex flex-col" data-reveal="up">
-          <p className="eyebrow text-lavender">Experiencias 3D</p>
-          <h2 id="exp-title" className="h-section mt-4 text-white">
+          <p className="eyebrow">Experiencias 3D</p>
+          <h2 id="exp-title" className="h-section mt-4">
             Recorre la vivienda antes de visitarla
           </h2>
-          <p className="mt-4 text-[0.98rem] leading-relaxed text-white/70">Paséate en primera persona, mira la distribución en 3D o prueba acabados de reforma desde el móvil.</p>
-          <p className="mt-6 border-l-2 border-accent/70 pl-3 text-[0.76rem] leading-relaxed text-white/60">Demostraciones ilustrativas: recreaciones inspiradas en los anuncios, no planos ni presupuestos reales.</p>
-          <Link to="/experiencias" className="btn btn-outline-light mt-8 self-start lg:mt-auto">
+          <p className="mt-4 text-[0.98rem] leading-relaxed text-muted">Paséate en primera persona, mira la distribución en 3D o prueba acabados de reforma desde el móvil.</p>
+          <p className="mt-6 border-l-2 border-accent/70 pl-3 text-[0.76rem] leading-relaxed text-muted">Demostraciones ilustrativas: recreaciones inspiradas en los anuncios, no planos ni presupuestos reales.</p>
+          <Link to="/experiencias" className="btn btn-outline mt-8 self-start lg:mt-auto">
             Ver todas las experiencias <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2" data-stagger>
           {walks.map((p) => (
-            <Link key={p.id} to={`${propertyPath(p)}#visita-virtual`} className="group relative min-h-[280px] overflow-hidden bg-ink-2 lg:row-span-2">
+            <Link key={p.id} to={`${propertyPath(p)}#visita-virtual`} className="rounded-box group relative min-h-[280px] overflow-hidden bg-sand-2 text-white lg:row-span-2">
               <Img src={photo(p, 0) ?? ''} alt={`${p.title} · foto del anuncio`} className="absolute inset-0 h-full w-full object-cover transition-[scale] duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0b1424]/90 via-[#0b1424]/20 to-transparent" aria-hidden />
               <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-white px-2 py-1 text-[0.7rem] font-semibold text-brand">
@@ -172,12 +172,14 @@ function Experiences() {
             </Link>
           ))}
           {tools.map((t) => (
-            <Link key={t.to} to={t.to} className="group flex flex-col justify-between gap-6 border border-white/12 bg-white/[0.04] p-5 transition-colors hover:border-white/30 hover:bg-white/[0.07]">
-              <t.icon className="size-6 text-lavender" aria-hidden />
+            <Link key={t.to} to={t.to} className="rounded-box group flex flex-col justify-between gap-6 border border-line bg-sand p-5 transition-[background-color,border-color,box-shadow] duration-300 hover:border-brand/30 hover:bg-white hover:shadow-[0_18px_40px_-28px_rgb(22_28_40/0.45)]">
+              <span className="rounded-ui grid size-11 place-items-center bg-white text-brand ring-1 ring-line transition-colors group-hover:bg-brand group-hover:text-white">
+                <t.icon className="size-5" aria-hidden />
+              </span>
               <div>
-                <p className="font-display text-[1.02rem] font-bold">{t.title}</p>
-                <p className="mt-1.5 text-[0.82rem] leading-relaxed text-white/65">{t.text}</p>
-                <ArrowUpRight className="mt-3 size-4 text-white/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" aria-hidden />
+                <p className="font-display text-[1.02rem] font-bold text-ink">{t.title}</p>
+                <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">{t.text}</p>
+                <ArrowUpRight className="mt-3 size-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand" aria-hidden />
               </div>
             </Link>
           ))}
@@ -283,7 +285,7 @@ function Services() {
       />
       <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:auto-rows-[minmax(230px,auto)] lg:grid-cols-4" data-stagger>
         {photoCells.map(({ s, img, cls, big }) => (
-          <ServiceLink key={s.id} s={s} className={`group relative flex min-h-[240px] flex-col justify-end overflow-hidden bg-ink text-white ${cls}`}>
+          <ServiceLink key={s.id} s={s} className={`rounded-box group relative flex min-h-[240px] flex-col justify-end overflow-hidden bg-ink text-white ${cls}`}>
             {img && <Img src={img} alt="" className="absolute inset-0 h-full w-full object-cover transition-[scale] duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105" />}
             <div className="absolute inset-0 bg-gradient-to-t from-[#0b1424]/90 via-[#0b1424]/35 to-[#0b1424]/5" aria-hidden />
             <div className={`relative ${big ? 'p-6 sm:p-8' : 'p-5'}`}>
@@ -297,7 +299,7 @@ function Services() {
           </ServiceLink>
         ))}
         {/* Financiación: el dato verificado hace de recurso gráfico */}
-        <ServiceLink s={fin} className="group flex flex-col justify-between gap-6 bg-brand p-5 text-white transition-colors hover:bg-brand-600">
+        <ServiceLink s={fin} className="rounded-box group flex flex-col justify-between gap-6 bg-brand p-5 text-white transition-colors hover:bg-brand-600">
           <Scope s={fin} light />
           <div>
             <p className="num font-display text-[3.4rem] leading-none font-extrabold tracking-[-0.04em]">+16</p>
@@ -313,7 +315,7 @@ function Services() {
         {(['patrimonio', 'compra-directa'] as const).map((id) => {
           const s = by(id);
           return (
-            <ServiceLink key={id} s={s} className={`group flex flex-col justify-between gap-6 border border-line p-5 transition-colors hover:border-ink/30 sm:col-span-2 ${id === 'compra-directa' ? 'bg-sand' : 'bg-white'}`}>
+            <ServiceLink key={id} s={s} className={`rounded-box group flex flex-col justify-between gap-6 border border-line p-5 transition-colors hover:border-ink/30 sm:col-span-2 ${id === 'compra-directa' ? 'bg-sand' : 'bg-white'}`}>
               <div className="flex items-start justify-between gap-4">
                 <Scope s={s} />
                 {id === 'patrimonio' ? <Landmark className="size-5 text-brand" aria-hidden /> : <span className="font-display text-[0.8rem] font-bold text-brand">Al contado</span>}
@@ -356,7 +358,7 @@ function Simulator() {
             </dl>
           }
         />
-        <div className="mt-10 shadow-[0_30px_60px_-40px_rgb(22_28_40/0.45)]" data-reveal="up">
+        <div className="rounded-box mt-10 shadow-[0_30px_60px_-40px_rgb(22_28_40/0.45)]" data-reveal="up">
           <MortgageSimulator />
         </div>
       </div>
@@ -373,43 +375,92 @@ const initials = (name: string) =>
     .join('')
     .toUpperCase();
 
+// Carrusel de tarjetas con desplazamiento nativo (scroll-snap): táctil en móvil y flechas en escritorio
 function HomeReviews() {
-  const [first, ...rest] = REVIEWS;
+  const rail = useRef<HTMLUListElement>(null);
+  const [at, setAt] = useState({ i: 0, n: REVIEWS.length, start: true, end: false });
+  const onScroll = () => {
+    const el = rail.current;
+    if (!el) return;
+    const card = el.firstElementChild as HTMLElement | null;
+    const step = card ? card.offsetWidth + 16 : el.clientWidth;
+    setAt({ i: Math.round(el.scrollLeft / step), n: REVIEWS.length - Math.max(1, Math.round(el.clientWidth / step)) + 1, start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 8 });
+  };
+  useEffect(() => {
+    onScroll();
+    window.addEventListener('resize', onScroll);
+    return () => window.removeEventListener('resize', onScroll);
+  }, []);
+  const go = (dir: number) => {
+    const el = rail.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    if (el && card) el.scrollBy({ left: dir * (card.offsetWidth + 16), behavior: 'smooth' });
+  };
+  const to = (i: number) => {
+    const el = rail.current;
+    const card = el?.children[i] as HTMLElement | undefined;
+    if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: 'smooth' });
+  };
   return (
-    <section className="section-y container-x" aria-labelledby="reviews-title">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20">
-        <div data-reveal="up">
-          <p className="eyebrow">Reseñas</p>
-          <h2 id="reviews-title" className="h-section mt-4">
-            Lo que dicen de Punto Mantería
-          </h2>
-          <figure className="mt-10">
-            <Quote className="size-9 text-lavender" aria-hidden />
-            <blockquote className="mt-4 font-display text-[clamp(1.25rem,2vw,1.6rem)] leading-[1.4] font-semibold tracking-[-0.015em] text-ink">«{first.text}»</blockquote>
-            <figcaption className="mt-6 flex items-center gap-3">
-              <span className="grid size-11 place-items-center bg-brand text-[0.8rem] font-bold text-white" aria-hidden>
-                {initials(first.author)}
+    <section className="section-y overflow-hidden" aria-labelledby="reviews-title">
+      <div className="container-x">
+        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto]" data-reveal="up">
+          <div>
+            <p className="eyebrow">Reseñas</p>
+            <h2 id="reviews-title" className="h-section mt-4">
+              Lo que dicen de Punto Mantería
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="flex items-center gap-4 border-l-2 border-accent pl-4">
+              <span className="num font-display text-[2.8rem] leading-none font-extrabold tracking-[-0.04em] text-ink">{REVIEWS_RATING.average.toFixed(1).replace('.', ',')}</span>
+              <span>
+                <Stars value={REVIEWS_RATING.average} max={REVIEWS_RATING.max} />
+                <a href={REVIEWS_SOURCE} target="_blank" rel="noopener noreferrer" className="mt-1 flex items-center gap-1 text-[0.8rem] text-muted hover:text-brand">
+                  {REVIEWS_RATING.count} reseñas en lacasa.net <ArrowUpRight className="size-3.5" aria-hidden />
+                </a>
               </span>
-              <span className="text-[0.88rem] font-semibold text-ink">{first.author}</span>
-            </figcaption>
-          </figure>
-          <a href={REVIEWS_SOURCE} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-1 text-[0.8rem] font-medium text-web hover:underline">
-            Reseñas publicadas en la ficha de la oficina en lacasa.net <ArrowUpRight className="size-3.5" aria-hidden />
-          </a>
+            </div>
+            <div className="hidden gap-2 sm:flex">
+              {[
+                [-1, ArrowLeft, 'Reseña anterior', at.start],
+                [1, ArrowRight, 'Reseña siguiente', at.end],
+              ].map(([dir, Icon, label, off]) => {
+                const I = Icon as typeof ArrowLeft;
+                return (
+                  <button key={label as string} type="button" onClick={() => go(dir as number)} disabled={off as boolean} aria-label={label as string} className="rounded-ui grid size-11 place-items-center border border-line text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-35">
+                    <I className="size-4" aria-hidden />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
-        <ul className="divide-y divide-line border-y border-line" data-stagger>
-          {rest.map((r) => (
-            <li key={r.author} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 py-6">
-              <span className="grid size-9 place-items-center bg-brand-50 text-[0.72rem] font-bold text-brand" aria-hidden>
-                {initials(r.author)}
-              </span>
-              <div>
-                <blockquote className="text-[0.9rem] leading-relaxed text-ink-2">{r.text}</blockquote>
-                <p className="mt-2 text-[0.8rem] font-semibold text-ink">{r.author}</p>
+        <ul ref={rail} onScroll={onScroll} className="scrollbar-none -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pt-2 pb-4 sm:mx-0 sm:scroll-px-0 sm:px-0" aria-label="Reseñas de clientes" data-stagger>
+          {REVIEWS.map((r) => (
+            <li key={r.author} className="rounded-box lift flex w-[84%] shrink-0 snap-start flex-col border border-line bg-white p-6 sm:w-[calc(50%-0.5rem)] lg:w-[calc((100%-2rem)/3)]">
+              <div className="flex items-center justify-between">
+                <Stars value={REVIEWS_RATING.max} max={REVIEWS_RATING.max} className="size-3.5" />
+                <Quote className="size-5 text-lavender" aria-hidden />
               </div>
+              <blockquote className="mt-4 flex-1 text-[0.93rem] leading-relaxed text-ink-2">{r.text}</blockquote>
+              <p className="mt-6 flex items-center gap-3 border-t border-line pt-4">
+                <span className="rounded-ui grid size-9 place-items-center bg-brand text-[0.72rem] font-bold text-white" aria-hidden>
+                  {initials(r.author)}
+                </span>
+                <span>
+                  <span className="block text-[0.86rem] font-semibold text-ink">{r.author}</span>
+                  <span className="block text-[0.72rem] text-muted">Reseña publicada en lacasa.net</span>
+                </span>
+              </p>
             </li>
           ))}
         </ul>
+        <div className="mt-4 flex justify-center gap-1.5" aria-hidden>
+          {REVIEWS.slice(0, at.n).map((r, i) => (
+            <button key={r.author} type="button" tabIndex={-1} onClick={() => to(i)} className={`h-1 transition-all duration-300 ${i === at.i ? 'w-8 bg-brand' : 'w-4 bg-line hover:bg-muted'}`} />
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -457,7 +508,7 @@ function Office() {
             ))}
           </ul>
         </div>
-        <div className="grid content-start gap-px border border-line bg-line" data-reveal="up">
+        <div className="rounded-box overflow-hidden grid content-start gap-px border border-line bg-line" data-reveal="up">
           <div className="grid gap-6 bg-white p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-8">
             <div>
               <p className="flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-brand">
@@ -496,62 +547,6 @@ function Office() {
         </div>
       </div>
     </section>
-  );
-}
-
-/* ───────────── Bloques reutilizados por Nosotros y Contacto (sin cambios de contenido) ───────────── */
-export function Reviews() {
-  return (
-    <div className="min-w-0">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <h3 className="h-sub">Lo que dicen de la oficina</h3>
-        <a href={REVIEWS_SOURCE} target="_blank" rel="noopener noreferrer" className="text-[0.8rem] font-medium text-web hover:underline">
-          Reseñas publicadas en lacasa.net <ArrowUpRight className="inline size-3.5" aria-hidden />
-        </a>
-      </div>
-      <ul className="scrollbar-none -mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" data-stagger>
-        {REVIEWS.map((r) => (
-          <li key={r.author} className="flex w-[82%] shrink-0 snap-start flex-col border border-line bg-white p-5 sm:w-[46%] lg:w-[31%]">
-            <Quote className="size-5 text-lavender" aria-hidden />
-            <blockquote className="mt-3 flex-1 text-[0.88rem] leading-relaxed text-ink-2">{r.text}</blockquote>
-            <p className="mt-4 text-[0.8rem] font-semibold text-ink">{r.author}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-export function OfficeBlock() {
-  return (
-    <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
-      <div className="bg-white p-5">
-        <p className="flex items-center gap-2 text-[0.8rem] font-semibold text-ink">
-          <MapPin className="size-4 text-brand" aria-hidden /> Oficina Punto Mantería
-        </p>
-        <p className="mt-2 text-[0.9rem] text-ink-2">
-          {SITE.address.street}
-          <br />
-          {SITE.address.postalCode} {SITE.address.city}
-        </p>
-        <p className="mt-2 text-[0.76rem] text-muted">Horario: pendiente de confirmar por la oficina. Llámanos para concertar cita.</p>
-        <a href={directionsUrl()} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-[0.82rem] font-semibold text-web hover:underline">
-          Cómo llegar <ArrowUpRight className="size-3.5" aria-hidden />
-        </a>
-      </div>
-      <div className="grid content-start gap-2 bg-white p-5">
-        <a href={SITE.phoneHref} onClick={() => track('call_click', { from: 'office' })} className="btn btn-primary justify-start">
-          <Phone className="size-4" aria-hidden /> {SITE.phone}
-        </a>
-        <a href={waLink('Hola, quería información de La Casa Agency Valladolid.')} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', { from: 'office' })} className="btn btn-wa justify-start">
-          WhatsApp
-        </a>
-        <a href={`mailto:${SITE.email}`} onClick={() => track('email_click', { from: 'office' })} className="btn btn-outline justify-start">
-          <Mail className="size-4" aria-hidden /> {SITE.email}
-        </a>
-        <p className="text-[0.74rem] text-muted">Fijo de la oficina: {SITE.landline}</p>
-      </div>
-    </div>
   );
 }
 

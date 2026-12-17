@@ -98,7 +98,7 @@ export function ReformStudio() {
   const is3d = mode === '3d';
 
   return (
-    <div ref={wrap} className="grid gap-px overflow-hidden border border-line bg-line lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div ref={wrap} className="rounded-box grid gap-px overflow-hidden border border-line bg-line lg:grid-cols-[minmax(0,1fr)_320px]">
       <div data-stage className="relative aspect-[4/5] overflow-hidden bg-[#dfe3ea] select-none sm:aspect-[16/10]">
         {!is3d && (
           <>

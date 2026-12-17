@@ -68,7 +68,7 @@ export function Gallery({ p, onTour }: { p: Property; onTour?: () => void }) {
     <div className="relative">
       <div className="grid h-[52svh] min-h-[300px] gap-1.5 sm:h-[460px] lg:h-[540px] lg:grid-cols-[2fr_1fr_1fr] lg:grid-rows-2">
         {imgs.map((im, k) => (
-          <button key={im.large} onClick={() => show(k)} className={`group relative overflow-hidden bg-sand-2 ${k === 0 ? 'lg:row-span-2' : 'hidden lg:block'}`} aria-label={`Ver foto ${k + 1} de ${p.images.length}`}>
+          <button key={im.large} onClick={() => show(k)} className={`rounded-ui group relative overflow-hidden bg-sand-2 ${k === 0 ? 'lg:row-span-2' : 'hidden lg:block'}`} aria-label={`Ver foto ${k + 1} de ${p.images.length}`}>
             <Img src={k === 0 ? im.full : im.large} alt={k === 0 ? p.title : ''} eager={k === 0} className="h-full w-full object-cover transition-[scale] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
           </button>
         ))}

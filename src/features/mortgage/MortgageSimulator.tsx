@@ -59,7 +59,7 @@ export function MortgageSimulator({ initialPrice = 200_000, compact, context }: 
   }, [price, savings, years, rate, ltv]);
 
   return (
-    <div className={`grid gap-px overflow-hidden border border-line bg-line ${compact ? '' : 'lg:grid-cols-[1.15fr_1fr]'}`}>
+    <div className={`rounded-box grid gap-px overflow-hidden border border-line bg-line ${compact ? '' : 'lg:grid-cols-[1.15fr_1fr]'}`}>
       <div className="grid gap-4 bg-white p-5 sm:grid-cols-2 sm:p-6">
         <MoneyField label="Precio del inmueble" value={price} onChange={setPrice} step={5000} />
         <MoneyField label="Entrada (ahorro aportado)" value={savings} onChange={setSavings} hint={`Gastos e impuestos estimados: ${eur(costs)}`} />

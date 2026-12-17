@@ -96,7 +96,7 @@ export function HeroSearch() {
   ];
 
   return (
-    <div className="w-full bg-white text-ink shadow-[0_30px_70px_-30px_rgb(8_14_28/0.6)]">
+    <div className="rounded-box w-full bg-white text-ink shadow-[0_30px_70px_-30px_rgb(8_14_28/0.6)]">
       <div className="flex items-stretch justify-between border-b border-line px-1 sm:px-2">
         <div role="tablist" aria-label="Tipo de búsqueda" className="flex">
           {tabs.map((t) => (
@@ -236,7 +236,7 @@ export function HeroSearch() {
                       ))}
                     </select>
                   </div>
-                  <label className="flex h-11 cursor-pointer items-center gap-2.5 self-end border border-line px-3 text-[0.84rem] font-medium text-ink-2 hover:border-ink/30">
+                  <label className="rounded-box flex h-11 cursor-pointer items-center gap-2.5 self-end border border-line px-3 text-[0.84rem] font-medium text-ink-2 hover:border-ink/30">
                     <input type="checkbox" className="size-4 accent-[var(--color-brand)]" checked={withTour} onChange={(e) => setWithTour(e.target.checked)} />
                     Con visita virtual
                   </label>

@@ -22,7 +22,7 @@ export function Img({ src, alt, className = '', eager, sizes, srcSet, onLoad }: 
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');
   if (state === 'error')
     return (
-      <div className={`grid place-items-center bg-sand-2 text-muted ${className}`} role="img" aria-label={alt || 'Imagen no disponible'}>
+      <div className={`rounded-box grid place-items-center bg-sand-2 text-muted ${className}`} role="img" aria-label={alt || 'Imagen no disponible'}>
         <ImageOff className="size-6" aria-hidden />
       </div>
     );
@@ -169,4 +169,17 @@ export function useDepth<T extends HTMLElement>(strength = 0.12) {
 
 export function DemoFlag({ children }: { children: ReactNode }) {
   return <span className="demo-flag">{children}</span>;
+}
+
+/** Estrellas de valoración (solo con notas verificadas: ver REVIEWS_RATING) */
+export function Stars({ value, max = 5, className = 'size-4' }: { value: number; max?: number; className?: string }) {
+  return (
+    <span className="inline-flex items-center gap-0.5 text-accent" role="img" aria-label={`${String(value).replace('.', ',')} de ${max} estrellas`}>
+      {Array.from({ length: max }, (_, i) => (
+        <svg key={i} viewBox="0 0 20 20" className={`${className} ${i < Math.round(value) ? 'fill-current' : 'fill-line'}`} aria-hidden>
+          <path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" />
+        </svg>
+      ))}
+    </span>
+  );
 }

@@ -97,7 +97,7 @@ export function FloorPlan3D({ plan = DEMO_PLAN }: { plan?: Plan }) {
   const is3d = mode === '3d';
 
   return (
-    <div ref={wrap} className="grid gap-px overflow-hidden border border-line bg-line lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div ref={wrap} className="rounded-box grid gap-px overflow-hidden border border-line bg-line lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="relative aspect-[4/5] bg-[#eef0f4] sm:aspect-[16/10]">
         {/* Alternativa / póster SVG */}
         {!is3d && (

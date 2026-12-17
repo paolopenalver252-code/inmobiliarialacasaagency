@@ -12,6 +12,7 @@ export const NAV = [
   { to: '/alquilar', label: 'Alquilar' },
   { to: '/vender', label: 'Vender' },
   { to: '/servicios', label: 'Servicios' },
+  { to: '/personal-shopper', label: 'Personal Shopper' },
   { to: '/nosotros', label: 'Nosotros' },
   { to: '/contacto', label: 'Contacto' },
 ];
@@ -51,15 +52,15 @@ export function Header() {
       data-clear={clear || undefined}
       className={`sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow,color] duration-300 ${clear ? 'border-white/15 bg-transparent text-white' : 'border-line/80 bg-white/92 text-ink backdrop-blur-md'} ${scrolled ? 'shadow-[0_8px_24px_-18px_rgb(22_28_40/0.35)]' : ''}`}
     >
-      <div className="container-x flex h-[var(--header-h)] items-center gap-6">
+      <div className="container-x flex h-[var(--header-h)] items-center gap-4 xl:gap-6">
         <Logo className={`h-8 w-auto transition-[filter] duration-300 lg:h-9 ${clear ? 'brightness-0 invert' : ''}`} />
-        <nav aria-label="Principal" className="ml-6 hidden flex-1 items-center gap-0.5 lg:flex">
+        <nav aria-label="Principal" className="ml-2 hidden flex-1 xl:ml-6 items-center gap-0.5 lg:flex">
           {NAV.map((n) => (
             <NavLink
               key={n.to}
               to={n.to}
               className={({ isActive }) =>
-                `relative px-3 py-2 text-[0.875rem] font-medium tracking-[-0.005em] transition-colors ${clear ? (isActive ? 'text-white' : 'text-white/80 hover:text-white') : isActive ? 'text-brand' : 'text-ink-2 hover:text-ink'} after:absolute after:inset-x-3 after:bottom-0.5 after:h-px after:origin-left after:transition-transform after:duration-300 ${clear ? 'after:bg-white' : 'after:bg-brand'} ${isActive ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`
+                `relative whitespace-nowrap px-2.5 py-2 text-[0.85rem] font-medium xl:px-3 xl:text-[0.875rem] tracking-[-0.005em] transition-colors ${clear ? (isActive ? 'text-white' : 'text-white/80 hover:text-white') : isActive ? 'text-brand' : 'text-ink-2 hover:text-ink'} after:absolute after:inset-x-2.5 xl:after:inset-x-3 after:bottom-0.5 after:h-px after:origin-left after:transition-transform after:duration-300 ${clear ? 'after:bg-white' : 'after:bg-brand'} ${isActive ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`
               }
             >
               {n.label}
@@ -138,7 +139,7 @@ export function Footer() {
             </a>
           </p>
         </div>
-        <FooterCol title="Inmuebles" links={[['/comprar', 'Comprar en Valladolid'], ['/alquilar', 'Alquilar'], ['/comprar?vista=mapa', 'Buscar en el mapa'], ['/favoritos', 'Favoritos']]} />
+        <FooterCol title="Inmuebles" links={[['/comprar', 'Comprar en Valladolid'], ['/alquilar', 'Alquilar'], ['/comprar?vista=mapa', 'Buscar en el mapa'], ['/personal-shopper', 'Personal Shopper'], ['/favoritos', 'Favoritos']]} />
         <FooterCol title="Propietarios" links={[['/vender', 'Vender mi vivienda'], ['/vender#valoracion', 'Valoración gratuita'], ['/vender#compra-directa', 'Compra directa del grupo'], ['/servicios', 'Servicios']]} />
         <FooterCol
           title="La Casa Agency"

@@ -23,7 +23,7 @@ function CardGallery({ p, eager, tall }: { p: Property; eager?: boolean; tall?: 
   const stop = (e: SyntheticEvent) => (e.preventDefault(), e.stopPropagation());
   return (
     <div
-      className={`group/g relative w-full overflow-hidden bg-sand-2 ${tall ? 'aspect-[4/3] lg:aspect-[5/4]' : 'aspect-[4/3]'}`}
+      className={`rounded-box group/g relative w-full overflow-hidden bg-sand-2 ${tall ? 'aspect-[4/3] lg:aspect-[5/4]' : 'aspect-[4/3]'}`}
       onPointerDown={(e) => ((start.current = e.clientX), (swiped.current = false))}
       onClickCapture={(e) => swiped.current && (e.preventDefault(), e.stopPropagation())}
       onPointerUp={(e) => {
@@ -109,7 +109,7 @@ export function PropertyCard({ p, eager, active, onHover, compact, variant }: { 
   const feature = variant === 'feature';
   return (
     <article
-      className={`group relative flex flex-col bg-white transition-shadow ${active ? 'shadow-[0_0_0_2px_var(--color-brand)]' : ''}`}
+      className={`rounded-box group relative flex flex-col bg-white transition-shadow ${active ? 'shadow-[0_0_0_2px_var(--color-brand)]' : ''}`}
       onMouseEnter={() => onHover?.(p.id)}
       onMouseLeave={() => onHover?.(null)}
       data-id={p.id}
@@ -168,7 +168,7 @@ export function PropertyCard({ p, eager, active, onHover, compact, variant }: { 
 export function CardSkeleton() {
   return (
     <div className="animate-pulse">
-      <div className="aspect-[4/3] bg-sand" />
+      <div className="rounded-box aspect-[4/3] bg-sand" />
       <div className="mt-4 h-5 w-1/2 bg-sand" />
       <div className="mt-2 h-4 w-3/4 bg-sand" />
     </div>

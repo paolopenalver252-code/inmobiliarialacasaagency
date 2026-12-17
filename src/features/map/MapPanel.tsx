@@ -31,7 +31,7 @@ function Preview({ items, onClose }: { items: Property[]; onClose: () => void })
     const p = items[0];
     return (
       <div className="seq-in relative flex w-[min(380px,calc(100vw-24px))] overflow-hidden rounded-ui bg-white shadow-[0_16px_40px_-12px_rgb(22_28_40/0.45)]">
-        <Link to={propertyPath(p)} className="block w-[38%] shrink-0 bg-sand-2" tabIndex={-1} aria-hidden>
+        <Link to={propertyPath(p)} className="rounded-box block w-[38%] shrink-0 bg-sand-2" tabIndex={-1} aria-hidden>
           <Img src={p.images[0]?.large} alt="" className="h-full min-h-[118px] w-full object-cover" />
         </Link>
         <div className="min-w-0 flex-1 p-3 pr-9">
@@ -101,8 +101,8 @@ export function MapPanel({
   }, [selected.join()]);
 
   return (
-    <div className={`relative overflow-hidden bg-sand-2 ${className}`}>
-      <Suspense fallback={<div className="h-full w-full animate-pulse bg-sand-2" />}>
+    <div className={`rounded-box relative overflow-hidden bg-sand-2 ${className}`}>
+      <Suspense fallback={<div className="rounded-box h-full w-full animate-pulse bg-sand-2" />}>
         <Adapter items={items} highlight={highlight} selected={selected} onPick={onPick} onUserMove={onSearchArea ? setMoved : undefined} fit={fit} scrollZoom={scrollZoom} />
       </Suspense>
       {moved && onSearchArea && (

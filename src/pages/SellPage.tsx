@@ -1,6 +1,7 @@
 // Captación de propietarios: valoración gratuita (oficina) y compra directa (grupo), diferenciadas
+import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Banknote, Check, Handshake, Home, KeyRound, Megaphone } from 'lucide-react';
 import { DIRECT_PURCHASE } from '../data/content';
 import { SITE } from '../config/site';
 import { useSeo, AGENCY_LD } from '../lib/seo';
@@ -8,13 +9,67 @@ import { LeadForm } from '../features/leads/LeadForm';
 import { MobileContactBar } from '../components/layout';
 import { useDepth } from '../components/ui';
 
-const STEPS = [
-  ['Valoración gratuita', 'Visitamos tu vivienda, revisamos ventas y ofertas de la zona y te damos un precio razonado, sin compromiso.'],
-  ['Plan de venta', 'Acordamos precio de salida y documentación. Preparamos fotos y descripción del anuncio.'],
-  ['Difusión', 'Publicación en lacasa.net, en la red de La Casa Agency y en los portales inmobiliarios.'],
-  ['Visitas y negociación', 'Filtramos compradores, enseñamos la vivienda y negociamos contigo cada oferta.'],
-  ['Financiación del comprador', 'El departamento financiero ayuda al comprador con su hipoteca, lo que da más seguridad a la operación.'],
-  ['Hasta la notaría', 'Arras, documentación y acompañamiento hasta la firma de la escritura.'],
+// Los seis pasos del proceso agrupados en tres fases (mismo contenido, más compacto)
+const PHASES = [
+  {
+    icon: Home,
+    title: 'Valoración y plan de venta',
+    text: 'Visitamos tu vivienda y te damos un precio razonado con ventas y ofertas de la zona, sin compromiso. Acordamos precio de salida, documentación, fotos y descripción.',
+    steps: ['Valoración gratuita', 'Plan de venta'],
+  },
+  {
+    icon: Megaphone,
+    title: 'Difusión y visitas',
+    text: 'Publicamos en lacasa.net, la red de La Casa Agency y los portales. Filtramos compradores, enseñamos la vivienda y negociamos contigo cada oferta.',
+    steps: ['Difusión', 'Visitas y negociación'],
+  },
+  {
+    icon: Handshake,
+    title: 'Financiación y firma',
+    text: 'El departamento financiero ayuda al comprador con su hipoteca, lo que da seguridad a la operación. Arras, documentación y firma en notaría.',
+    steps: ['Financiación del comprador', 'Hasta la notaría'],
+  },
+];
+
+// Modalidades de venta: intermediación de la oficina frente a las opciones A y B del grupo
+const [optA, optB] = DIRECT_PURCHASE.options;
+const MODES = [
+  {
+    icon: KeyRound,
+    tag: 'Oficina · intermediación',
+    office: true,
+    title: 'Venta con la oficina',
+    text: 'Buscamos comprador y comercializamos tu vivienda, también en la red de agencias La Casa Agency.',
+    facts: [
+      ['Quién compra', 'Un comprador particular que encontramos'],
+      ['Quién lo gestiona', 'Oficina Punto Mantería'],
+      ['Condiciones', 'Precio de mercado acordado contigo'],
+    ],
+  },
+  {
+    icon: Home,
+    tag: `Grupo · opción ${optA.key}`,
+    office: false,
+    title: optA.title,
+    text: optA.text,
+    facts: [
+      ['Quién compra', 'La Casa Agency'],
+      ['Quién lo gestiona', 'El grupo, con la oficina como contacto'],
+      ['Condiciones', 'Se fijan tras estudiar la vivienda'],
+    ],
+  },
+  {
+    icon: Banknote,
+    tag: `Grupo · opción ${optB.key}`,
+    office: false,
+    title: optB.title,
+    text: optB.text,
+    facts: [
+      ['Quién compra', 'Un comprador particular; el grupo adelanta el dinero'],
+      ['Quién lo gestiona', 'El grupo, con la oficina como contacto'],
+      ['Condiciones', 'Se fijan tras estudiar la vivienda'],
+    ],
+  },
 ];
 
 export default function SellPage() {
@@ -40,7 +95,7 @@ export default function SellPage() {
               ))}
             </ul>
           </div>
-          <div id="valoracion" className="scroll-mt-24 bg-white p-5 text-ink sm:p-7">
+          <div id="valoracion" className="rounded-box scroll-mt-24 bg-white p-5 text-ink sm:p-7">
             <h2 className="h-sub">Valoración gratuita</h2>
             <p className="mt-1 text-[0.82rem] text-muted">Te llamamos para concertar la visita de valoración.</p>
             <div className="mt-5">
@@ -60,87 +115,77 @@ export default function SellPage() {
         </div>
       </section>
 
-      <section className="container-x py-16 lg:py-20" aria-labelledby="proc-t">
-        <p className="kicker">Cómo trabajamos</p>
-        <h2 id="proc-t" className="h-section mt-2">
-          El proceso de venta, paso a paso
-        </h2>
-        <ol className="mt-9 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3" data-reveal="up">
-          {STEPS.map(([t, d], i) => (
-            <li key={t} className="bg-white p-6">
-              <span className="num text-[0.8rem] font-semibold text-brand">{String(i + 1).padStart(2, '0')}</span>
-              <p className="mt-2 text-[1rem] font-semibold text-ink">{t}</p>
-              <p className="mt-1.5 text-[0.86rem] leading-relaxed text-muted">{d}</p>
-            </li>
+      <section className="container-x py-16 lg:py-24" aria-labelledby="proc-t">
+        <div data-reveal="up">
+          <p className="eyebrow">Cómo trabajamos</p>
+          <h2 id="proc-t" className="h-section mt-4">
+            Un proceso de venta claro, de la valoración a la notaría
+          </h2>
+        </div>
+        <ol className="mt-12 flex flex-col gap-10 lg:mt-14 lg:flex-row lg:items-start lg:gap-0" data-stagger>
+          {PHASES.map((p, i) => (
+            <Fragment key={p.title}>
+              {i > 0 && <li aria-hidden className="mx-6 mt-7 hidden h-px w-10 shrink-0 bg-line xl:mx-8 xl:w-14 lg:block" />}
+              <li className="grid flex-1 grid-cols-[auto_minmax(0,1fr)] gap-5">
+                <span className="rounded-ui grid size-14 place-items-center bg-brand-50 text-brand">
+                  <p.icon className="size-6" strokeWidth={1.6} aria-hidden />
+                </span>
+                <div>
+                  <p className="num text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted">Fase {String(i + 1).padStart(2, '0')}</p>
+                  <h3 className="mt-1 font-display text-[1.12rem] leading-snug font-bold text-ink">{p.title}</h3>
+                  <p className="mt-2 max-w-[44ch] text-[0.86rem] leading-relaxed text-muted">{p.text}</p>
+                  <ul className="mt-4 grid gap-1.5">
+                    {p.steps.map((s) => (
+                      <li key={s} className="flex items-center gap-2 text-[0.8rem] font-medium text-ink-2">
+                        <Check className="size-3.5 shrink-0 text-brand" aria-hidden /> {s}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            </Fragment>
           ))}
         </ol>
       </section>
 
       <section id="compra-directa" className="scroll-mt-20 border-t border-line bg-sand" aria-labelledby="cd-t">
         <div className="container-x grid gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_420px] lg:py-20">
-          <div>
-            <p className="kicker text-ink-2">Servicio del grupo La Casa Agency</p>
-            <h2 id="cd-t" className="h-section mt-2">
-              ¿Necesitas vender ya? Compra directa
-            </h2>
-            <p className="lead mt-4 max-w-2xl">
-              Además de la venta con la oficina (intermediación), el grupo La Casa Agency ofrece «{DIRECT_PURCHASE.claim.toLowerCase()}»: una operación distinta, pensada para quien necesita liquidez o plazos cortos.
-            </p>
-
-            <div className="mt-8 overflow-hidden border border-line bg-white">
-              <table className="w-full text-left text-[0.86rem]">
-                <caption className="sr-only">Diferencias entre intermediación y compra directa</caption>
-                <thead>
-                  <tr className="border-b border-line bg-white">
-                    <th scope="col" className="w-[26%] p-4 font-medium text-muted"></th>
-                    <th scope="col" className="p-4 font-semibold text-ink">
-                      Venta con la oficina
-                    </th>
-                    <th scope="col" className="p-4 font-semibold text-ink">
-                      Compra directa del grupo
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="align-top text-ink-2">
-                  <tr className="border-b border-line">
-                    <th scope="row" className="p-4 font-medium text-muted">
-                      Quién compra
-                    </th>
-                    <td className="p-4">Un comprador particular que encontramos</td>
-                    <td className="p-4">La Casa Agency, o te adelanta dinero mientras se vende</td>
-                  </tr>
-                  <tr className="border-b border-line">
-                    <th scope="row" className="p-4 font-medium text-muted">
-                      Quién lo gestiona
-                    </th>
-                    <td className="p-4">Oficina Punto Mantería</td>
-                    <td className="p-4">El grupo, con la oficina como contacto</td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="p-4 font-medium text-muted">
-                      Condiciones
-                    </th>
-                    <td className="p-4">Precio de mercado acordado contigo</td>
-                    <td className="p-4">Se fijan tras estudiar la vivienda</td>
-                  </tr>
-                </tbody>
-              </table>
+          <div className="flex flex-col">
+            <div data-reveal="up">
+              <p className="eyebrow">Servicios del grupo La Casa Agency</p>
+              <h2 id="cd-t" className="h-section mt-4 max-w-[20ch]">
+                ¿Necesitas vender ya? Elige cómo hacerlo
+              </h2>
+              <p className="mt-4 max-w-2xl text-[0.98rem] leading-relaxed text-muted">
+                La oficina vende tu vivienda a un comprador particular. Si necesitas liquidez o plazos cortos, el grupo ofrece «{DIRECT_PURCHASE.claim.toLowerCase()}», una operación distinta.
+              </p>
             </div>
 
-            <ul className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-3">
-              {DIRECT_PURCHASE.options.map((o) => (
-                <li key={o.key} className="bg-white p-5">
-                  <span className="text-[0.74rem] font-semibold text-muted">Opción {o.key}</span>
-                  <p className="mt-1 font-semibold text-ink">{o.title}</p>
-                  <p className="mt-1 text-[0.82rem] leading-relaxed text-muted">{o.text}</p>
+            <ul className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8" data-stagger>
+              {MODES.map((m) => (
+                <li key={m.title} className="flex flex-col">
+                  <span className="rounded-ui grid size-12 place-items-center bg-white text-brand">
+                    <m.icon className="size-[22px]" strokeWidth={1.6} aria-hidden />
+                  </span>
+                  <p className={`mt-5 text-[0.68rem] font-semibold uppercase tracking-[0.14em] ${m.office ? 'text-brand' : 'text-muted'}`}>{m.tag}</p>
+                  <h3 className="mt-1 font-display text-[1.08rem] font-bold text-ink">{m.title}</h3>
+                  <p className="mt-1.5 text-[0.84rem] leading-relaxed text-muted">{m.text}</p>
+                  <dl className="mt-5 grid gap-3 border-t border-ink/10 pt-4 text-[0.8rem]">
+                    {m.facts.map(([k, v]) => (
+                      <div key={k}>
+                        <dt className="text-[0.66rem] font-bold uppercase tracking-[0.12em] text-ink">{k}</dt>
+                        <dd className="mt-0.5 text-ink-2">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </li>
               ))}
             </ul>
-            <a href={DIRECT_PURCHASE.source} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1 text-[0.84rem] font-semibold text-web hover:underline">
+            <a href={DIRECT_PURCHASE.source} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-1 self-start text-[0.84rem] font-semibold text-web hover:underline">
               Condiciones en lacasa.net <ArrowUpRight className="size-3.5" aria-hidden />
             </a>
           </div>
-          <div className="self-start border border-line bg-white p-5 sm:p-7">
+          <div className="rounded-box self-start border border-line bg-white p-5 sm:p-7">
             <h3 className="h-sub">Solicitar estudio de compra</h3>
             <p className="mt-1 text-[0.82rem] text-muted">{DIRECT_PURCHASE.response}, según el grupo.</p>
             <div className="mt-5">

@@ -210,7 +210,7 @@ export default function WalkTour({ propRef, className = '' }: { propRef: string;
       </p>
       <div
         ref={frame}
-        className={`overflow-hidden bg-[#e9e4dc] ${fs === 'css' ? 'fixed inset-0 z-[100]' : fs === 'native' ? 'relative' : 'relative aspect-[4/5] rounded-ui sm:aspect-[16/10]'}`}
+        className={`overflow-hidden bg-[#e9e4dc] ${fs === 'css' ? 'fixed inset-0 z-[100]' : fs === 'native' ? 'relative' : 'relative aspect-[4/5] rounded-box sm:aspect-[16/10]'}`}
       >
         {mode === 'poster' || mode === 'fallback' ? (
           <div className="absolute inset-0 grid grid-rows-[1fr_auto] bg-[#f4f0ea]">

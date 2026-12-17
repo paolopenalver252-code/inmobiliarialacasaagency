@@ -60,3 +60,22 @@ export const DIRECT_PURCHASE = {
   response: 'Contacto en menos de 24 horas',
   source: SITE.links.directPurchase,
 };
+
+/**
+ * Equipo de la oficina. VACÍO a propósito: no se publican nombres ni fotos sin la confirmación de
+ * Punto Mantería. Al rellenarlo, la página Nosotros muestra las tarjetas de agente automáticamente.
+ */
+export interface Agent {
+  name: string;
+  role: string;
+  /** Ruta a /public/team/… (foto autorizada) */
+  photo?: string;
+  specialty?: string;
+}
+export const TEAM: Agent[] = [];
+
+/**
+ * Nota de las reseñas en la ficha de la oficina en lacasa.net (REVIEWS_SOURCE): las 5 reseñas publicadas
+ * tienen 5 de 5 estrellas. Comprobado el 17/12/2026; revisar si cambian las reseñas de la ficha.
+ */
+export const REVIEWS_RATING = { average: 5, max: 5, count: 5, checked: '2026-12-17' };

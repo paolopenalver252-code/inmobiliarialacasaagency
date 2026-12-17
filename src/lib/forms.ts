@@ -6,7 +6,7 @@
  */
 import { track, type EventName } from './analytics';
 
-export type LeadKind = 'visita' | 'contacto' | 'valoracion' | 'compra-directa';
+export type LeadKind = 'visita' | 'contacto' | 'valoracion' | 'compra-directa' | 'personal-shopper';
 
 export interface LeadPayload {
   kind: LeadKind;
@@ -41,7 +41,7 @@ export function validateLead(p: LeadPayload, opts: { requirePhoneOrEmail?: boole
   return e;
 }
 
-const EVENT: Record<LeadKind, EventName> = { visita: 'lead_visit', contacto: 'lead_contact', valoracion: 'lead_valuation', 'compra-directa': 'lead_direct_purchase' };
+const EVENT: Record<LeadKind, EventName> = { visita: 'lead_visit', contacto: 'lead_contact', valoracion: 'lead_valuation', 'compra-directa': 'lead_direct_purchase', 'personal-shopper': 'lead_personal_shopper' };
 let sent: number[] = [];
 
 export async function submitLead(p: LeadPayload): Promise<{ ok: true; demo: true } | { ok: false; reason: string }> {

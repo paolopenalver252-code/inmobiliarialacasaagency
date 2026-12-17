@@ -102,7 +102,7 @@ export default function CatalogPage({ op }: { op: Operation }) {
   );
 
   const emptyState = (
-    <div className="border border-line bg-sand px-6 py-12 text-center">
+    <div className="rounded-box border border-line bg-sand px-6 py-12 text-center">
       <p className="h-sub">No hay inmuebles con todos estos criterios</p>
       <p className="mx-auto mt-2 max-w-md text-[0.9rem] text-muted">El inventario de la oficina cambia cada semana. Prueba a ampliar la búsqueda:</p>
       {tips.length > 0 && (
@@ -115,9 +115,9 @@ export default function CatalogPage({ op }: { op: Operation }) {
         </div>
       )}
       <p className="mt-6 text-[0.86rem] text-ink-2">
-        ¿Prefieres que te avisemos?{' '}
-        <Link to="/contacto?asunto=busqueda" className="link">
-          Cuéntanos qué buscas
+        ¿No encuentras lo que buscas?{' '}
+        <Link to="/personal-shopper" className="link">
+          Deja que nuestro Personal Shopper lo busque por ti
         </Link>
       </p>
     </div>
@@ -222,8 +222,8 @@ className="ml-auto grid size-6 place-items-center rounded-ui hover:bg-white" ari
           {!empty && (
             <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
               <p className="max-w-xl text-[0.9rem] text-ink-2">¿No encuentras lo que buscas? Parte del inventario se comercializa antes de publicarse. Cuéntanos qué necesitas y te llamamos.</p>
-              <Link to="/contacto?asunto=busqueda" className="btn btn-outline shrink-0">
-                <MessageCircle className="size-4" aria-hidden /> Encargar una búsqueda
+              <Link to="/personal-shopper" className="btn btn-outline shrink-0">
+                <MessageCircle className="size-4" aria-hidden /> Personal Shopper: te lo buscamos
               </Link>
             </div>
           )}

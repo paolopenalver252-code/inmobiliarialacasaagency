@@ -12,6 +12,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const FavoritesPage = lazy(() => import('./pages/FavoritesPage'));
 const ExperiencesPage = lazy(() => import('./pages/ExperiencesPage'));
+const PersonalShopperPage = lazy(() => import('./pages/PersonalShopperPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 /** Al cambiar de página se vuelve arriba (salvo anclas y cambios de filtros en la misma ruta) */
@@ -55,6 +56,7 @@ export default function App() {
             <Route path="/contacto" element={<ContactPage />} />
             <Route path="/favoritos" element={<FavoritesPage />} />
             <Route path="/experiencias" element={<ExperiencesPage />} />
+            <Route path="/personal-shopper" element={<PersonalShopperPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>

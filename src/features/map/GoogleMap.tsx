@@ -185,7 +185,7 @@ export default function GoogleMap({ items, highlight, selected, onPick, onUserMo
 
   if (failed)
     return (
-      <div className="grid h-full place-items-center bg-sand p-6 text-center text-[0.86rem] text-muted">
+      <div className="rounded-box grid h-full place-items-center bg-sand p-6 text-center text-[0.86rem] text-muted">
         No se ha podido cargar Google Maps. Revisa la clave y sus restricciones de dominio.
       </div>
     );

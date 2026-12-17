@@ -11,6 +11,7 @@
 
 @theme {
   --radius-ui: 3px;
+  --radius-box: 3px; /* contenedores, tarjetas, fotos, mapas y visores */
   /* Titulares en Manrope y texto en Inter (propuesta de Potenaris; Montserrat sigue siendo la del logotipo) */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
@@ -93,9 +94,9 @@
 
   .chip { @apply inline-flex h-9 items-center gap-1.5 rounded-ui border border-line bg-white px-3 text-[0.8rem] font-medium text-ink-2 transition-colors hover:border-ink/40; }
   .chip[aria-pressed='true'] { @apply border-brand bg-brand text-white; }
-  .tag { @apply inline-flex items-center rounded-[2px] px-1.5 py-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.08em]; }
+  .tag { @apply inline-flex items-center rounded-[3px] px-1.5 py-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.08em]; }
 
-  .demo-flag { @apply inline-flex items-center gap-1.5 rounded-[2px] border border-accent/40 bg-[#fff4ea] px-2 py-0.5 text-[0.68rem] font-semibold tracking-wide text-[#8a4100]; }
+  .demo-flag { @apply inline-flex items-center gap-1.5 rounded-[3px] border border-accent/40 bg-[#fff4ea] px-2 py-0.5 text-[0.68rem] font-semibold tracking-wide text-[#8a4100]; }
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }
   .link { @apply font-medium text-web underline decoration-web/30 underline-offset-4 hover:decoration-web; }

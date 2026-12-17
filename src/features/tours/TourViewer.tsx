@@ -44,7 +44,7 @@ export function TourViewer({ tour, title, poster, sample, autoOpen, className = 
   }, [autoOpen, tour.provider]);
 
   if (!resolved)
-    return <p className="border border-line bg-sand p-4 text-[0.86rem] text-muted">La visita virtual de este inmueble no se puede mostrar aquí. Pídela a la oficina.</p>;
+    return <p className="rounded-box border border-line bg-sand p-4 text-[0.86rem] text-muted">La visita virtual de este inmueble no se puede mostrar aquí. Pídela a la oficina.</p>;
 
   const start = () => (setActive(true), track('tour_open', { from: 'inline', provider: tour.provider }));
   const fullscreen = async () => {
@@ -65,7 +65,7 @@ export function TourViewer({ tour, title, poster, sample, autoOpen, className = 
   return (
     <div className={className}>
       {sample && <p className="demo-flag mb-2">Muestra pública de {resolved.provider}: no corresponde a este inmueble</p>}
-      <div ref={box} className={`relative overflow-hidden bg-ink ${fs ? '' : 'aspect-[16/10] sm:aspect-[16/9]'}`}>
+      <div ref={box} className={`rounded-box relative overflow-hidden bg-ink ${fs ? '' : 'aspect-[16/10] sm:aspect-[16/9]'}`}>
         {active && !modal ? (
           <Frame src={resolved.embed} title={label} />
         ) : (

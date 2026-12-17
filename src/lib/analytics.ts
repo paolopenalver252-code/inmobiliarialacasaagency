@@ -48,7 +48,8 @@ export const useConsent = () =>
 export type EventName =
   | 'search' | 'ai_search' | 'map_open' | 'map_area_search' | 'property_view' | 'gallery_open' | 'tour_open'
   | 'favorite_add' | 'favorite_remove' | 'call_click' | 'whatsapp_click' | 'email_click'
-  | 'lead_visit' | 'lead_contact' | 'lead_valuation' | 'lead_direct_purchase' | 'mortgage_change' | 'floorplan_room' | 'reform_finish';
+  | 'lead_visit' | 'lead_contact' | 'lead_valuation' | 'lead_direct_purchase' | 'mortgage_change' | 'floorplan_room' | 'reform_finish'
+  | 'directions_click' | 'contact_intent' | 'lead_personal_shopper';
 
 declare global {
   interface Window {

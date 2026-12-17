@@ -1,20 +1,20 @@
 // Potenaris: FIC-INM-002 (ficha de inmueble) · datos solo del anuncio publicado; nada inventado
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, CalendarCheck, Check, ChevronRight, Phone, Share2 } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronRight, Phone, Share2 } from 'lucide-react';
 import { BY_SLUG, PROPERTIES } from '../data/catalog';
 import { FLOORFY_SAMPLE } from '../data/tours';
 import type { Property } from '../data/types';
 import { SITE, waLink } from '../config/site';
 import { FEATURE_LABEL, similarTo } from '../lib/search';
-import { dateLabel, n0, placeLabel, priceLabel, pricePerM2 } from '../lib/format';
+import { dateLabel, n0, placeLabel, priceLabel } from '../lib/format';
 import { useSeo } from '../lib/seo';
 import { track } from '../lib/analytics';
 import { useFitSticky } from '../lib/hooks';
 import { Gallery } from '../features/property/Gallery';
 import { TourViewer } from '../features/tours/TourViewer';
 import { hasWalkTour } from '../three/walk/available';
-import { LeadForm } from '../features/leads/LeadForm';
+import { VisitPanel } from '../features/leads/VisitPanel';
 import { MortgageSimulator } from '../features/mortgage/MortgageSimulator';
 import { FavButton, PropertyCard, Specs } from '../components/PropertyCard';
 import { HAS_GOOGLE, MapNotice } from '../features/map/MapPanel';
@@ -86,7 +86,7 @@ function ApproxMap({ p }: { p: Property }) {
   if (!circle) return <p className="text-[0.86rem] text-muted">Ubicación no publicada.</p>;
   const Adapter = HAS_GOOGLE ? GoogleMap : LeafletMap;
   return (
-    <div className="relative h-[320px] overflow-hidden border border-line bg-sand-2">
+    <div className="rounded-box relative h-[320px] overflow-hidden border border-line bg-sand-2">
       <Suspense fallback={null}>
         <Adapter items={[]} highlight={null} selected={[]} onPick={() => {}} fit={{ key: p.id }} circle={circle} scrollZoom={false} />
       </Suspense>
@@ -103,36 +103,6 @@ function Section({ id, title, children }: { id?: string; title: string; children
       </h2>
       <div className="mt-5">{children}</div>
     </section>
-  );
-}
-
-function ContactCard({ p }: { p: Property }) {
-  const reserved = p.status === 'reservado';
-  const wa = waLink(`Hola, me interesa el inmueble ${p.ref} (${p.title}). ¿Podemos concertar una visita?`);
-  return (
-    <div className="border border-line bg-white">
-      <div className="border-b border-line p-5">
-        <p className="num text-[1.7rem] leading-none font-bold tracking-tight text-ink">{priceLabel(p)}</p>
-        {pricePerM2(p) && <p className="num mt-1.5 text-[0.78rem] text-muted">{n0(pricePerM2(p)!)} €/m² construido</p>}
-        {reserved && <p className="mt-3 border-l-2 border-accent bg-[#fff4ea] px-3 py-2 text-[0.8rem] text-[#8a4100]">Reservado. Déjanos tus datos y te avisamos si vuelve a estar disponible o te enseñamos inmuebles similares.</p>}
-      </div>
-      <div className="p-5">
-        <p className="flex items-center gap-2 text-[0.9rem] font-semibold text-ink">
-          <CalendarCheck className="size-4 text-brand" aria-hidden /> {reserved ? 'Avisarme' : 'Solicitar visita'}
-        </p>
-        <div className="mt-4">
-          <LeadForm kind={reserved ? 'contacto' : 'visita'} refCode={p.ref} extra={reserved ? [] : [{ name: 'franja', label: 'Mejor momento para la visita', type: 'select', options: ['Mañanas', 'Tardes', 'Indiferente'] }]} defaultMessage="" messageLabel="Comentarios" />
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-line pt-4">
-          <a href={SITE.phoneHref} className="btn btn-outline btn-sm" onClick={() => track('call_click', { from: 'property', ref: p.ref })}>
-            <Phone className="size-4" aria-hidden /> Llamar
-          </a>
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-sm" onClick={() => track('whatsapp_click', { from: 'property', ref: p.ref })}>
-            WhatsApp
-          </a>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -241,7 +211,7 @@ export default function PropertyPage() {
                 <button onClick={share} className="grid size-9 place-items-center rounded-full border border-line hover:bg-sand" aria-label="Compartir">
                   <Share2 className="size-4" />
                 </button>
-                <FavButton id={p.id} className="border border-line shadow-none" />
+                <FavButton id={p.id} className="rounded-box border border-line shadow-none" />
               </div>
             </div>
             {copied && (
@@ -327,11 +297,11 @@ export default function PropertyPage() {
 
         <aside className="hidden lg:block">
           <div ref={sticky} className="sticky">
-            <ContactCard p={p} />
+            <VisitPanel p={p} />
           </div>
         </aside>
         <div className="lg:hidden" id="contacto-inmueble">
-          <ContactCard p={p} />
+          <VisitPanel p={p} />
         </div>
       </div>
 

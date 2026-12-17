@@ -30,7 +30,7 @@ export default function FavoritesPage() {
           ))}
         </div>
       ) : (
-        <div className="mt-9 border border-line bg-sand px-6 py-14 text-center">
+        <div className="rounded-box mt-9 border border-line bg-sand px-6 py-14 text-center">
           <Heart className="mx-auto size-7 text-muted" aria-hidden />
           <p className="mt-3 font-semibold text-ink">Aún no has guardado ningún inmueble</p>
           <p className="mt-1 text-[0.88rem] text-muted">Pulsa el corazón de cualquier inmueble para tenerlo aquí.</p>
