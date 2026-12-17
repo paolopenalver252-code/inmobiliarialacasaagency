@@ -1,5 +1,5 @@
 // Potenaris: BUS-INM-003 (buscador comercial: operación, ubicación con acceso al mapa, tipo, precio, habitaciones y «Más filtros») + búsqueda inteligente
-import { useId, useMemo, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useId, useMemo, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Map as MapIcon, Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import type { Feature, Operation } from '../../data/types';
@@ -10,6 +10,9 @@ import { eur } from '../../lib/format';
 import { LocationField, type LocationValue } from './LocationField';
 import { SmartSearch } from './SmartSearch';
 import type { SmartResult } from '../../lib/smartSearch';
+
+// Mapa independiente (ventana sobre la página); se carga solo al abrirlo
+const MapSearch = lazy(() => import('../map/MapSearch').then((m) => ({ default: m.MapSearch })));
 
 export const PRICE_STEPS: Record<Operation, number[]> = {
   venta: [100_000, 150_000, 200_000, 250_000, 300_000, 400_000, 600_000],
@@ -57,6 +60,7 @@ export function HeroSearch() {
   const [estado, setEstado] = useState<Estado>('');
   const [feats, setFeats] = useState<Feature[]>([]);
   const [withTour, setWithTour] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   const op: Operation = mode === 'texto' ? lastOp : mode;
 
   const filters: Filters = {
@@ -82,10 +86,11 @@ export function HeroSearch() {
     return (Object.keys(FEATURE_LABEL) as Feature[]).map((f) => [f, items.filter((p) => p.features.includes(f)).length] as const).filter(([, n]) => n > 0);
   }, [op]);
 
-  const go = (view?: 'mapa') => {
-    track(view ? 'map_open' : 'search', { from: 'hero', op, advanced });
-    navigate(`${catalogPath(op)}?${filtersToParams(filters, { vista: view })}`);
+  const go = () => {
+    track('search', { from: 'hero', op, advanced });
+    navigate(`${catalogPath(op)}?${filtersToParams(filters)}`);
   };
+  const openMap = () => (track('map_open', { from: 'hero', op, advanced }), setMapOpen(true));
   const submit = (e: FormEvent) => (e.preventDefault(), go());
   const clearMore = () => (setAreaMin(''), setBaths(''), setEstado(''), setFeats([]), setWithTour(false));
 
@@ -141,7 +146,7 @@ export function HeroSearch() {
                 onChange={setLoc}
                 className="col-span-2 lg:col-span-1"
                 trailing={
-                  <button type="button" onClick={() => go('mapa')} className="inline-flex h-8 items-center gap-1.5 rounded-ui px-2.5 text-[0.78rem] font-semibold text-brand transition-colors hover:bg-brand-50" aria-label="Ver los inmuebles en el mapa">
+                  <button type="button" onClick={openMap} className="inline-flex h-8 items-center gap-1.5 rounded-ui px-2.5 text-[0.78rem] font-semibold text-brand transition-colors hover:bg-brand-50" aria-label="Ver los inmuebles en el mapa">
                     <MapIcon className="size-4" aria-hidden /> Ver mapa
                   </button>
                 }
@@ -267,6 +272,11 @@ export function HeroSearch() {
           </form>
         )}
       </div>
+      {mapOpen && (
+        <Suspense fallback={null}>
+          <MapSearch initial={filters} onClose={() => setMapOpen(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

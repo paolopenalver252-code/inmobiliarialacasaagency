@@ -3,15 +3,13 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarCheck, Check, Clock, Compass, Handshake, Landmark, MapPin, MessageCircle, MessagesSquare, Phone, Plus, Search } from 'lucide-react';
-import { BY_REF, PROPERTIES } from '../data/catalog';
-import { SITE, waLink } from '../config/site';
+import { PROPERTIES } from '../data/catalog';
+import { SITE, waLink, PHOTO_CREDITS } from '../config/site';
 import { useSeo, AGENCY_LD } from '../lib/seo';
 import { track } from '../lib/analytics';
-import { Img } from '../components/ui';
 import { MobileContactBar } from '../components/layout';
 import { ShopperForm } from '../features/leads/ShopperForm';
 
-const pic = (ref: string, i: number) => BY_REF.get(ref)?.images[i]?.large;
 const sale = PROPERTIES.filter((p) => p.operation === 'venta').length;
 const rent = PROPERTIES.filter((p) => p.operation === 'alquiler').length;
 const WA = waLink('Hola, me gustaría que me ayudarais a buscar vivienda en Valladolid (Personal Shopper).');
@@ -41,49 +39,55 @@ const FAQ = [
 
 export default function PersonalShopperPage() {
   useSeo({ title: 'Personal Shopper inmobiliario en Valladolid', description: 'Te ayudamos a encontrar vivienda en Valladolid según tu presupuesto y zona: búsqueda, visitas y acompañamiento hasta la firma. La Casa Agency Punto Mantería.', jsonLd: AGENCY_LD });
-  const main = pic('LCVA43943', 0);
-  const second = pic('LCVA44363', 2);
   return (
     <>
-      {/* ───────── Hero ───────── */}
-      <section className="container-x grid items-center gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:py-20">
-        <div className="seq-in">
-          <p className="eyebrow" style={{ ['--d' as string]: '0.05s' }}>
-            Personal Shopper inmobiliario
-          </p>
-          <h1 className="mt-5 max-w-[15ch] text-[clamp(2.3rem,4.6vw,3.9rem)] leading-[1] font-extrabold tracking-[-0.04em] text-ink" style={{ ['--d' as string]: '0.1s' }}>
-            Nosotros buscamos. Tú eliges tu casa.
-          </h1>
-          <p className="mt-6 max-w-[46ch] text-[1.05rem] leading-relaxed text-muted" style={{ ['--d' as string]: '0.18s' }}>
-            Si todavía no has encontrado la vivienda adecuada, cuéntanos qué necesitas. Buscamos, filtramos y organizamos las visitas por ti en Valladolid y provincia.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3" style={{ ['--d' as string]: '0.26s' }}>
-            <a href="#formulario" className="btn btn-accent h-12 px-6">
-              Empezar mi búsqueda <ArrowRight className="size-4" aria-hidden />
-            </a>
-            <a href={WA} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', { from: 'personal-shopper-hero' })} className="btn btn-outline h-12 px-5">
-              <MessageCircle className="size-4" aria-hidden /> WhatsApp
-            </a>
+      {/* ───────── Hero a sangre: foto libre de Unsplash (Jakub Żerdzicki), reflejada para dejar el texto sobre la pared blanca ───────── */}
+      <section className="relative isolate flex flex-col overflow-hidden border-b border-line bg-white lg:min-h-[min(82svh,740px)] lg:justify-center" aria-labelledby="ps-title">
+        <div className="relative order-2 aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto">
+          <div className="absolute inset-0 -scale-x-100">
+            <img
+              src="/img/personal-shopper-1920.webp"
+              srcSet="/img/personal-shopper-640.webp 640w, /img/personal-shopper-1280.webp 1280w, /img/personal-shopper-1920.webp 1920w"
+              sizes="100vw"
+              alt="Mano entregando las llaves de una vivienda en un recibidor luminoso"
+              fetchPriority="high"
+              className="hero-settle h-full w-full object-cover object-[40%_45%]"
+            />
           </div>
-          <p className="demo-flag mt-6" style={{ ['--d' as string]: '0.32s' }}>
-            Propuesta de servicio · pendiente de validación por la oficina
+          <div className="absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-white/90 via-white/55 to-white/0 lg:block" aria-hidden />
+          <p className="absolute right-2 bottom-2 rounded-ui bg-ink/55 px-1.5 py-0.5 text-[0.62rem] text-white/85">
+            Foto:{' '}
+            <a href={PHOTO_CREDITS[2].url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              {PHOTO_CREDITS[2].author}
+            </a>{' '}
+            / Unsplash
           </p>
         </div>
-        <div className="relative pb-12 sm:pl-16" data-reveal="up">
-          <div className="aspect-[4/3] overflow-hidden rounded-box bg-sand-2 sm:aspect-[5/4]">{main && <Img src={main} alt="Salón de una vivienda publicada por la oficina" eager className="hero-settle h-full w-full object-cover" />}</div>
-          {second && (
-            <div className="absolute bottom-0 left-0 hidden w-[40%] overflow-hidden rounded-box border-[6px] border-white sm:block">
-              <Img src={second} alt="" className="aspect-[4/3] w-full object-cover" />
+        <div className="container-x order-1 w-full py-12 sm:py-16 lg:py-24">
+          <div className="seq-in max-w-[560px]">
+            <p className="eyebrow" style={{ ['--d' as string]: '0.05s' }}>
+              Personal Shopper inmobiliario
+            </p>
+            <h1 id="ps-title" className="mt-5 max-w-[14ch] text-[clamp(2.4rem,5vw,4.3rem)] leading-[0.98] font-extrabold tracking-[-0.04em] text-ink" style={{ ['--d' as string]: '0.1s' }}>
+              Nosotros buscamos. Tú eliges tu casa.
+            </h1>
+            <p className="mt-6 max-w-[44ch] text-[1.05rem] leading-relaxed text-ink-2" style={{ ['--d' as string]: '0.18s' }}>
+              Si todavía no has encontrado la vivienda adecuada, cuéntanos qué necesitas. Buscamos, filtramos y organizamos las visitas por ti en Valladolid y provincia.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3" style={{ ['--d' as string]: '0.26s' }}>
+              <a href="#formulario" className="btn btn-accent h-12 px-6">
+                Empezar mi búsqueda <ArrowRight className="size-4" aria-hidden />
+              </a>
+              <a href={WA} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', { from: 'personal-shopper-hero' })} className="btn btn-outline h-12 bg-white px-5">
+                <MessageCircle className="size-4" aria-hidden /> WhatsApp
+              </a>
             </div>
-          )}
-          <div className="absolute top-5 right-5 flex items-center gap-3 rounded-box bg-white px-4 py-3">
-            <span className="grid size-9 place-items-center rounded-ui bg-brand text-white">
-              <Compass className="size-[18px]" aria-hidden />
-            </span>
-            <span className="text-[0.8rem] leading-tight">
-              <span className="block font-display font-bold text-ink">Búsqueda a medida</span>
-              <span className="text-muted">Compra o alquiler</span>
-            </span>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ ['--d' as string]: '0.32s' }}>
+              <span className="inline-flex items-center gap-2 text-[0.82rem] font-semibold text-ink">
+                <Compass className="size-4 text-brand" aria-hidden /> Búsqueda a medida · compra o alquiler
+              </span>
+              <span className="demo-flag">Propuesta de servicio · pendiente de validación por la oficina</span>
+            </div>
           </div>
         </div>
       </section>

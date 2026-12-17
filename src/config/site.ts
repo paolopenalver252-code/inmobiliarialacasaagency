@@ -44,4 +44,5 @@ export const waLink = (text: string) => `https://wa.me/${SITE.whatsapp}?text=${e
 export const PHOTO_CREDITS = [
   { what: 'Plaza Mayor de Valladolid (portada)', author: 'Fernando Santander', url: 'https://unsplash.com/@pucelano' },
   { what: 'Vista aérea de Valladolid', author: 'Fernando Santander', url: 'https://unsplash.com/@pucelano' },
+  { what: 'Llaves en un recibidor (Personal Shopper)', author: 'Jakub Żerdzicki', url: 'https://unsplash.com/es/fotos/sosteniendo-las-llaves-de-la-casa-frente-a-la-entrada-bqUZEAeWuok' },
 ];
